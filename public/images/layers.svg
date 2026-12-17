@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+<defs><linearGradient id="face" x1="0" y1=".1" x2=".95" y2=".6">
+<stop stop-color="#91caff"/><stop offset=".37" stop-color="#244fff"/><stop offset=".82" stop-color="#041688"/><stop offset="1" stop-color="#244fff"/></linearGradient>
+<linearGradient id="top" x1=".1" y1="0" x2=".7" y2="1"><stop stop-color="#91caff"/><stop offset=".56" stop-color="#244fff"/><stop offset="1" stop-color="#041688"/></linearGradient>
+<radialGradient id="shadow"><stop stop-color="#041688" stop-opacity=".21"/><stop offset="1" stop-color="#041688" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="320" cy="559" rx="263" ry="49" fill="url(#shadow)"/>
+<g transform="rotate(-16 320 320)"><g transform="translate(320 479) scale(1 .49) rotate(-35)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 472.8269230769231) scale(1 .49) rotate(-32.80769230769231)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 466.65384615384613) scale(1 .49) rotate(-30.615384615384613)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 460.4807692307692) scale(1 .49) rotate(-28.423076923076923)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 454.3076923076923) scale(1 .49) rotate(-26.23076923076923)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 448.13461538461536) scale(1 .49) rotate(-24.03846153846154)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 441.96153846153845) scale(1 .49) rotate(-21.846153846153847)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 435.78846153846155) scale(1 .49) rotate(-19.653846153846153)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 429.61538461538464) scale(1 .49) rotate(-17.46153846153846)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 423.4423076923077) scale(1 .49) rotate(-15.26923076923077)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 417.2692307692308) scale(1 .49) rotate(-13.076923076923077)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 411.09615384615387) scale(1 .49) rotate(-10.884615384615383)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 404.9230769230769) scale(1 .49) rotate(-8.69230769230769)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 398.75) scale(1 .49) rotate(-6.5)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 392.5769230769231) scale(1 .49) rotate(-4.30769230769231)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 386.4038461538462) scale(1 .49) rotate(-2.1153846153846203)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 380.2307692307692) scale(1 .49) rotate(0.0769230769230802)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 374.0576923076923) scale(1 .49) rotate(2.2692307692307665)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 367.88461538461536) scale(1 .49) rotate(4.46153846153846)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 361.71153846153845) scale(1 .49) rotate(6.653846153846153)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 355.53846153846155) scale(1 .49) rotate(8.846153846153847)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 349.36538461538464) scale(1 .49) rotate(11.03846153846154)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 343.19230769230774) scale(1 .49) rotate(13.230769230769234)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 337.0192307692308) scale(1 .49) rotate(15.42307692307692)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 330.8461538461538) scale(1 .49) rotate(17.61538461538462)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 324.6730769230769) scale(1 .49) rotate(19.807692307692307)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 318.5) scale(1 .49) rotate(22)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 312.3269230769231) scale(1 .49) rotate(24.1923076923077)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 306.1538461538462) scale(1 .49) rotate(26.38461538461538)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 299.9807692307692) scale(1 .49) rotate(28.57692307692308)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 293.8076923076923) scale(1 .49) rotate(30.76923076923076)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 287.63461538461536) scale(1 .49) rotate(32.96153846153847)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 281.46153846153845) scale(1 .49) rotate(35.15384615384616)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 275.28846153846155) scale(1 .49) rotate(37.34615384615384)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 269.11538461538464) scale(1 .49) rotate(39.53846153846153)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 262.9423076923077) scale(1 .49) rotate(41.73076923076924)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 256.7692307692308) scale(1 .49) rotate(43.92307692307692)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 250.59615384615384) scale(1 .49) rotate(46.11538461538461)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 244.42307692307693) scale(1 .49) rotate(48.30769230769231)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 238.25) scale(1 .49) rotate(50.5)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 232.07692307692307) scale(1 .49) rotate(52.69230769230769)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 225.90384615384616) scale(1 .49) rotate(54.88461538461539)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 219.73076923076923) scale(1 .49) rotate(57.07692307692308)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 213.55769230769232) scale(1 .49) rotate(59.26923076923076)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 207.38461538461542) scale(1 .49) rotate(61.46153846153847)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 201.21153846153845) scale(1 .49) rotate(63.65384615384616)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 195.03846153846155) scale(1 .49) rotate(65.84615384615384)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 188.86538461538458) scale(1 .49) rotate(68.03846153846153)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 182.69230769230768) scale(1 .49) rotate(70.23076923076924)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 176.51923076923077) scale(1 .49) rotate(72.42307692307692)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 170.3461538461538) scale(1 .49) rotate(74.61538461538461)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 164.17307692307696) scale(1 .49) rotate(76.8076923076923)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#face)" stroke="#649fff" stroke-width="2.2"/></g><g transform="translate(320 158) scale(1 .49) rotate(79)">
+ <rect x="-205" y="-205" width="410" height="410" rx="56" fill="url(#top)" stroke="#649fff" stroke-width="2.2"/></g></g></svg>
