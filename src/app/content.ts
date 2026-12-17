@@ -3,7 +3,7 @@ export const content = {
   locale: "nl_BE",
   title: "BASX CommV | Softwareontwikkeling en IT-consultancy",
   description:
-    "BASX is een Belgische onderneming actief in softwareontwikkeling en IT-consultancy.",
+    "BASX is een Belgisch softwarebedrijf gespecialiseerd in apps, API’s, AI-integratie en developer frameworks.",
   brand: "basx",
   logo: "mark.svg",
   art: "images/computer.svg",
@@ -17,6 +17,28 @@ export const content = {
   skip: "Ga naar de inhoud",
   contact: "Contact",
   about: "Over mij",
+  profile: "Over BASX",
+  intro: "BASX ontwerpt en bouwt apps, API’s en AI-vriendelijke frameworks.",
+  tagline: "Everything is connected.",
+  expertise: "Expertise",
+  areas: [
+    {
+      title: "Apps",
+      body: "Ontwerp en ontwikkeling van mobiele apps en webapplicaties, van interface tot backend.",
+    },
+    {
+      title: "API’s & integraties",
+      body: "API-ontwerp en advies over hoe apps, data en diensten met elkaar communiceren.",
+    },
+    {
+      title: "AI engineering",
+      body: "AI-modellen en tools integreren in software en ontwikkelomgevingen.",
+    },
+    {
+      title: "Developer frameworks",
+      body: "Herbruikbare bouwblokken, tooling en automatische checks voor developers en AI-agents.",
+    },
+  ],
   status: "Systeem online",
   headline: ["Software &", "IT-consultancy"],
   joke: "Werkt op mijn machine.",
