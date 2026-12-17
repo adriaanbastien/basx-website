@@ -8,9 +8,15 @@
 <main id="inhoud" class="hero wrap">
   <div>
     <h1>{{copy.headline[0]}}<br /><span>{{copy.headline[1]}}</span></h1>
-    <p class="prompt">{{copy.joke}}<i aria-hidden="true"></i></p>
+    <p class="prompt">
+      {{cats().length ? copy.error : copy.joke}}<i aria-hidden="true"></i>
+    </p>
     <nav>
-      <button class="key primary" (click)="open(panel)" aria-haspopup="dialog">
+      <button
+        class="key primary"
+        (click)="switchCats()"
+        [attr.aria-pressed]="cats().length>0"
+      >
         <svg viewBox="0 0 24 20" aria-hidden="true">
           <path
             d="M1 3h8l2 3h12v12H1z"
@@ -33,7 +39,7 @@
       >
     </nav>
   </div>
-  <img class="art" [src]="copy.art" alt="" fetchpriority="high" />
+  <img class="art" [src]="copy.art" [alt]="copy.artAlt" fetchpriority="high" />
 </main>
 <footer id="contact">
   <div class="wrap">
@@ -46,26 +52,30 @@
     </div>
   </div>
 </footer>
-<dialog #panel aria-labelledby="caption" (close)="stop()">
-  <div class="titlebar bar">
-    <span>{{copy.modal}}</span
-    ><button (click)="panel.close()" [attr.aria-label]="copy.close">×</button>
-  </div>
-  <div class="field" #field>
-    <h2 id="caption">{{copy.error}}</h2>
-    <p>{{copy.fallback}}</p>
-    @for(cat of cats();track $index){<img
-      [src]="copy.cat"
-      alt=""
-      [style.filter]="'hue-rotate('+cat.tint+'deg)'"
-      [style.transform]="'translate('+cat.x+'px,'+cat.y+'px) scaleX('+ (cat.vx>0?-1:1) +')'"
-    />}
-  </div>
-  <div class="controls">
-    <button class="key primary" (click)="add()" [disabled]="cats().length>=32">
-      {{copy.more}}</button
-    ><button class="key" (click)="toggle()">
-      {{paused()?copy.play:copy.pause}}
-    </button>
-  </div>
-</dialog>
+@if(cats().length){ @for(cat of cats();track $index){
+<img
+  class="cat"
+  [class.held]="held() === $index"
+  draggable="false"
+  alt=""
+  [src]="copy.cats[$index % copy.cats.length]"
+  (pointerdown)="grab($event,$index)"
+  (pointermove)="move($event)"
+  (pointerup)="release($event)"
+  (pointercancel)="release($event)"
+  (lostpointercapture)="release($event)"
+  [style.transform]="'translate3d('+cat.x+'px,'+cat.y+'px,0) scaleX('+(cat.vx>0?-1:1)+')'"
+/>
+}
+<div class="controls">
+  <button class="key primary" (click)="add()" [disabled]="cats().length>=32">
+    {{copy.more}}
+  </button>
+  <button class="key" (click)="toggle()">
+    {{paused()?copy.play:copy.pause}}
+  </button>
+  <button class="key" (click)="switchCats()" [attr.aria-label]="copy.close">
+    ×
+  </button>
+</div>
+}

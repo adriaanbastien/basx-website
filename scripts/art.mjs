@@ -7,8 +7,8 @@ const ink = "#191b33",
   dark = "#938e8b",
   blue = "#294ef5",
   sky = "#88caff",
-  orange = "#ff9846",
-  ginger = "#d5612b",
+  fur = "#272831",
+  gloss = "#424451",
   yellow = "#ffcb48";
 let grid = [];
 function box(x, y, w, h, c) {
@@ -21,7 +21,7 @@ function round(x, y, w, h, c, r = 2) {
     box(x + d, y + i, w - 2 * d, 1, c);
   }
 }
-function save(name, w, h) {
+function pathsForFrame() {
   const paths = new Map();
   grid.forEach((row, y) => {
     for (let x = 0; x < row.length;) {
@@ -44,17 +44,12 @@ function save(name, w, h) {
         );
     }
   });
+  return [...paths].map(([c, d]) => `<path fill="${c}" d="${d}"/>`).join("");
+}
+function save(name, w, h, animation = "") {
   writeFileSync(
     "public/images/" + name + ".svg",
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' +
-      w +
-      " " +
-      h +
-      '" shape-rendering="crispEdges">' +
-      [...paths]
-        .map(([c, d]) => '<path fill="' + c + '" d="' + d + '"/>')
-        .join("") +
-      "</svg>",
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges">${pathsForFrame()}${animation}</svg>`,
   );
   grid = [];
 }
@@ -63,9 +58,13 @@ function sprite(x, y, rows) {
     [...r].forEach((ch, i) => {
       const c = {
         k: ink,
-        o: orange,
-        g: ginger,
-        w: white,
+        o: fur,
+        g: gloss,
+        p: "#eeaaa7",
+        e: "#ccd988",
+        f: "#10111b",
+        w: "#f9fcff",
+        h: "#c9d2dc",
         s: cream,
         b: blue,
         y: yellow,
@@ -74,23 +73,25 @@ function sprite(x, y, rows) {
     }),
   );
 }
-const cat = [
-  "...kk........kk..............",
-  "...kok......kok..............",
-  "...kookkkkkkook...kkkkkk.....",
-  "...kogogogogookkkkoogoookk...",
-  "..koooogogoooookooogogoogok..",
-  "..kooooooooooookooogogooook..",
-  "..koookooookoookoooooooooook.",
-  "..kwookowwokowwkoookkkkkoook.",
-  "kkkwwwowkkwowwwkkkkoooooookk.",
-  "..kkwwwwwwwwwwkoookkkkkkkk...",
-  "kk..kkkkkkkkkkkoook..........",
-  "....kwwk...kwwkkkk...........",
-  ".....kk.....kk...............",
-];
-sprite(1, 1, cat);
-save("cat", 31, 15);
+// Two tuxedo coats, with and without a white blaze.
+for (const blaze of [false, true]) {
+  sprite(1, 1, [
+    "...ff........ff..............",
+    "...fof......fof..............",
+    "...fpogffffgopf...ffffff.....",
+    blaze ? "...fooogwwgoooffffgggoooff..." : "...foooggggoooffffgggoooff...",
+    blaze ? "..fooooowwooooofgooooooooof.." : "..foooooooooooofgooooooooof..",
+    blaze ? "..foeeoowwooeeofooooooooooof." : "..foeeooooooeeofooooooooooof.",
+    blaze ? "..foefowwwwofeofooooooowwwwf." : "..foefoooooofeofooooooooooof.",
+    blaze ? "..fwwewwwwwwwwwfwwwwwwwwwwwf." : "..foooooooooooofwooooooowwwf.",
+    blaze ? "ffwwwwwffwwwwwwffwwffffffwf.." : "ffowwwwffooooooffooffffffwf..",
+    "..ffwwwwwwwwwwfoooffffffff...",
+    "ff..fffffffffffooof..........",
+    "....fwwf...fwwffff...........",
+    ".....ff.....ff...............",
+  ]);
+  save(blaze ? "cat-blaze" : "cat", 31, 15);
+}
 function star(x, y, c) {
   sprite(
     x,
@@ -108,14 +109,14 @@ function star(x, y, c) {
 }
 star(8, 27, "y");
 star(94, 18, "b");
-star(102, 57, "y");
+star(106, 44, "y");
 star(18, 9, "b");
 for (const [x, y] of [
   [5, 54],
   [88, 6],
   [99, 39],
   [15, 66],
-  [32, 3],
+  [12, 4],
 ]) {
   box(x, y, 3, 1, blue);
   box(x + 1, y - 1, 1, 3, blue);
@@ -157,38 +158,38 @@ for (let x = 22; x < 38; x += 3) box(x, 76, 1, 4, dark);
 box(52, 76, 20, 2, ink);
 box(66, 79, 5, 1, dark);
 box(81, 75, 6, 1, dark);
-// Tail draped over the side.
-round(48, 6, 32, 14, ink, 6);
-round(50, 8, 28, 11, orange, 5);
-for (let i = 0; i < 3; i++) box(60 + i * 5, 8, 2, 4, ginger);
-round(72, 13, 13, 22, ink, 4);
-round(74, 14, 9, 19, orange, 3);
-box(73, 15, 7, 4, orange);
-for (let y of [20, 25]) box(74, y, 9, 2, ginger);
-round(75, 29, 7, 4, white, 1);
-sprite(31, 2, [
-  "...kk..............kk..",
-  "...kok............kok..",
-  "...kook..........kook..",
-  "...kowokkkkkkkkkkowok..",
-  "...kowooogogogoooowok..",
-  "..koooooogogogoooooook.",
-  "..koooooooooooooooooook",
-  ".kooooooooooooooooooook",
-  ".kooooooooooooooooooook",
-  ".koooooooooowooooooooowk",
-  ".kwookkkkoowwwookkkkoowk",
-  ".kwwkooo kwwwwwkooo kwwk".replaceAll(" ", "o"),
-  "kkwwwwwwwwwkkwwwwwwwwwkk",
-  ".kwwwwwwwwwwwwwwwwwwwwk",
-  "..kkwwwwwwwwwwwwwwwwkk.",
-  "....kkkkkkkkkkkkkkkk...",
+// Sleeping tuxedo, with a white half-moustache and sock tips.
+const black = "#10111b",
+  coat = "#20212b",
+  bib = "#f9fcff",
+  silver = "#c9d2dc";
+round(44, 5, 36, 15, black, 7);
+round(46, 7, 32, 12, coat, 6);
+box(55, 7, 14, 1, gloss);
+sprite(29, 1, [
+  "...ff..............ff...",
+  "...fof............fof...",
+  "...fpof..........fopf...",
+  "...fppofffffffffooppf...",
+  "..fooooggggggggoooooof..",
+  "..foooooooooooooooooof..",
+  ".foooooooooooooooooooof.",
+  ".foooooooooooooooooooof.",
+  ".foooooooooooooooooooof.",
+  ".foohhhhoooooooohhhhoof.",
+  ".fohoooohoooooohoooo hof.".replace(" ", ""),
+  ".fooooooooogggoooooooof.",
+  "ffoowwwwwwoffoooooooooff",
+  ".foowwwwwwwwwooooooooof.",
+  "..ffwwwwwwwwwwwoooooff..",
+  "....fffwwwwwwwwwwfff....",
+  ".......ffffffffff.......",
 ]);
-for (let x of [35, 53]) {
-  round(x, 17, 9, 6, ink);
-  round(x + 1, 18, 7, 4, white, 1);
-  box(x + 3, 20, 1, 2, shade);
-  box(x + 5, 20, 1, 2, shade);
+for (const x of [33, 54]) {
+  round(x, 16, 8, 7, black, 2);
+  round(x + 1, 17, 6, 5, coat, 1);
+  round(x + 1, 19, 6, 3, bib, 1);
+  box(x + 4, 21, 1, 1, silver);
 }
 // Keyboard and wired mouse.
 for (let i = 0; i < 10; i++) {
@@ -200,19 +201,124 @@ for (let j = 0; j < 3; j++)
   for (let i = 0; i < 13; i++)
     if (j !== 2 || i < 3 || i > 8) box(17 + i * 4 - j, 85 + j * 2, 3, 1, ink);
 box(27, 89, 23, 1, ink);
-sprite(89, 75, [
-  "..kkkkk",
-  ".......kk",
-  ".........k",
-  ".........k",
-  ".......kk",
-  "..kkkkk",
-  "kk",
-  "k",
+// A seated cat with a white blaze, chest and hind legs.
+round(76, 89, 44, 6, "#dedace", 3);
+round(80, 64, 28, 28, black, 8);
+round(82, 66, 24, 24, coat, 7);
+round(94, 74, 16, 18, black, 6);
+round(96, 76, 12, 14, coat, 5);
+round(81, 65, 17, 17, bib, 5);
+round(84, 69, 11, 15, bib, 3);
+round(96, 81, 10, 10, bib, 3);
+for (const x of [82, 90]) {
+  round(x, 78, 8, 14, black, 2);
+  box(x + 1, 78, 6, 12, bib);
+  box(x + 1, 79, 6, 4, coat);
+  box(x + 6, 84, 1, 6, silver);
+  box(x + 3, 89, 1, 1, silver);
+}
+round(97, 87, 20, 5, black, 2);
+round(106, 85, 12, 5, black, 2);
+round(114, 79, 5, 10, black, 2);
+box(100, 88, 11, 1, gloss);
+sprite(76, 48, [
+  "..ff..................ff..",
+  "..fof................fof..",
+  "..fpof..............fopf..",
+  "..fppofffffffffffffooppf..",
+  "..fpppoogggoowwoggoopppf..",
+  ".fooooooooooowwooooooooof.",
+  ".foooooooooowwwooooooooof.",
+  "fooooooooooowwwwooooooooof",
+  "foooeeeoooowwwwwoooeeeooof",
+  "fooeeffeeoowwwwwoeeffeeoof",
+  "fooewffeeoowwwwwoewffeeoof",
+  "fwooefeeooowwwwwooefeeoowf",
+  "fwwwooooowwwwwwwwooooowwwf",
+  "ffwwwwwoowwwfffwwwwwwwwwff",
+  ".fwwwwwwwwwwwfwwwwwwwwwwf.",
+  "ffwwwwwwwwwffwffwwwwwwwwff",
+  "...ffwwwwwwwwwwwwwwwwff...",
+  ".....fffwwwwwwwwwwfff.....",
+  "........fwwwwwwwwf........",
 ]);
-round(80, 82, 16, 10, ink, 4);
-round(82, 84, 12, 6, shade, 2);
-round(82, 84, 10, 5, cream, 2);
-box(87, 84, 1, 3, ink);
-box(82, 87, 11, 1, ink);
-save("computer", 112, 99);
+// Render only the moving pixels on separate transparent layers.
+function layer(draw) {
+  const background = grid;
+  grid = [];
+  draw();
+  const svg = pathsForFrame();
+  grid = background;
+  return svg;
+}
+function sequence(name, seconds, frames, keys) {
+  return frames
+    .map((frame, i) => {
+      const stops = keys
+        .map(([time, index]) => `${time}%{opacity:${i === index ? 1 : 0}}`)
+        .join("");
+      return `<style>@keyframes ${name}${i}{${stops}}@media(prefers-reduced-motion:no-preference){#${name}${i}{animation:${name}${i} ${seconds}s steps(1,end) infinite}}</style><g id="${name}${i}" opacity="${i === 0 ? 1 : 0}">${frame}</g>`;
+    })
+    .join("");
+}
+const tails = [0, 1, 2, 3, 4, -1, -2].map((bend) =>
+  layer(() => {
+    round(72, 12, 10, 22, black, 4);
+    round(74, 13, 6, 19, coat, 2);
+    box(75, 13, 2, 9, gloss);
+    box(71, 13, 6, 6, coat);
+
+    // Keep the root still and curl progressively towards the tip.
+    for (let y = 19; y <= 33; y++) {
+      const shift = Math.round(bend * ((y - 19) / 14) ** 2);
+      const row = grid[y];
+      grid[y] = [];
+      row.forEach((c, x) => (grid[y][x + shift] = c));
+    }
+  }),
+);
+const lids = [0, 1, 2].map((stage) =>
+  layer(() => {
+    if (!stage) return;
+    for (const x of [79, 93]) {
+      box(x, 56, 6, stage === 1 ? 1 : 4, fur);
+      if (stage === 1) box(x + 1, 59, 4, 1, fur);
+      else {
+        box(x + 1, 58, 4, 1, silver);
+        box(x, 57, 1, 1, silver);
+        box(x + 5, 57, 1, 1, silver);
+      }
+    }
+  }),
+);
+const swish = sequence("tail", 7.6, tails, [
+  [0, 0],
+  [24, 1],
+  [25, 2],
+  [26, 3],
+  [27, 4],
+  [29, 3],
+  [30, 2],
+  [31, 1],
+  [32, 0],
+  [33, 5],
+  [34, 6],
+  [36, 5],
+  [37, 0],
+  [38, 1],
+  [40, 0],
+  [100, 0],
+]);
+const blink = sequence("eyes", 6.3, lids, [
+  [0, 0],
+  [19, 1],
+  [19.7, 2],
+  [21.4, 1],
+  [22.1, 0],
+  [82, 1],
+  [82.7, 2],
+  [84, 1],
+  [84.7, 0],
+  [100, 0],
+]);
+save("computer", 121, 99, swish + blink);

@@ -95,8 +95,7 @@ nav,
 .key svg {
   width: 1.4rem;
 }
-.primary,
-.titlebar {
+.primary {
   background: var(--blue);
   color: var(--white);
 }
@@ -138,52 +137,46 @@ footer .bottom {
   color: var(--light);
   font-size: 0.875rem;
 }
-dialog {
-  background: var(--paper);
-  color: var(--ink);
-  width: min(92vw, 760px);
-  max-width: 100%;
-  border: 3px solid var(--ink);
-  box-shadow: 7px 7px var(--ink);
-  padding: 0;
-}
-dialog::backdrop {
-  background: rgb(17 18 42/0.52);
-}
-.titlebar {
-  padding: 0.5rem 1rem;
-  font: 1.7rem/1 var(--pixel);
-  border-bottom: 3px solid var(--ink);
-}
-.titlebar button {
-  background: var(--white);
-  color: var(--ink);
-  border: 2px solid;
-  width: 34px;
-  height: 34px;
-}
-.field {
-  position: relative;
-  text-align: center;
-  overflow: hidden;
-  height: clamp(190px, 50dvh, 450px);
-  padding: 1.4rem 0.5rem;
-}
-.field img {
-  position: absolute;
+
+.cat {
+  position: fixed;
   top: 0;
   left: 0;
   width: 93px;
   height: 45px;
-  pointer-events: none;
+  z-index: 5;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  image-rendering: pixelated;
 }
-h2 {
-  font: clamp(1.5rem, 4vw, 2.4rem)/1 var(--pixel);
+.cat.held {
+  cursor: grabbing;
+  z-index: 8;
 }
 .controls {
-  justify-content: center;
-  padding: 1.2rem;
-  border-top: 2px solid var(--ink);
+  position: fixed;
+  z-index: 9;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  gap: 0.8rem;
+}
+.controls .key {
+  font-size: 1.35rem;
+  padding: 0.6rem 0.9rem;
+  min-height: 44px;
+}
+nav,
+.email,
+.logo {
+  position: relative;
+  z-index: 6;
+}
+nav {
+  width: fit-content;
 }
 @media (max-width: 850px) {
   .wrap {
@@ -250,5 +243,11 @@ h2 {
   .controls {
     gap: 0.6rem;
     padding: 0.9rem 0.3rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .controls .key {
+    padding: 0.5rem 0.65rem;
   }
 }
