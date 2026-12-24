@@ -20,8 +20,6 @@ export const content = {
   profile: "Over BASX",
   intro: "BASX ontwerpt en bouwt apps, API’s en AI-vriendelijke frameworks.",
   tagline: "Everything is connected.",
-  appBrand: "Disconnected Apps",
-  appDescription: "is de handelsnaam waaronder BASX kleine, speelse apps uitbrengt in de App Store. Je betaalt één keer en gebruikt ze volledig offline, zonder account, advertenties of tracking.",
   expertise: "Expertise",
   areas: [
     {
