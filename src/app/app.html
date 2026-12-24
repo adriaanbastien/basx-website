@@ -1,27 +1,37 @@
 <a class="skip" href="#inhoud">{{copy.skip}}</a>
 <header class="wrap bar">
-  <a class="logo" href="#" [attr.aria-label]="copy.brand"
-    >{{copy.brand.slice(0,-1)}}<img [src]="copy.logo" alt=""
-  /></a>
+  <a class="logo" href="/" aria-label="BASX home">
+    <svg viewBox="0 0 15 11" aria-hidden="true">
+      <path fill="currentColor" d="M0 0h3v2h2v2h2v3H5v2H3v2H0V9h2V7h2V4H2V2H0zM7 9h8v2H7z"/>
+    </svg>{{copy.brand}}
+  </a>
   <nav class="links">
-    <a href="#basx">{{copy.profile}}</a
-    ><a href="#expertise">{{copy.expertise}}</a>
+    <a href="/over" [attr.aria-current]="about ? 'page' : null">{{copy.about}}</a>
+    <a href="/#expertise">{{copy.expertise}}</a>
   </nav>
   <span class="status">{{copy.status}}</span>
 </header>
 <main id="inhoud">
+  @if (about) {
+    <section class="wrap bio">
+      <h1>Hoi, ik ben <span>Adriaan.</span></h1>
+      <p>{{copy.bio}}</p>
+      <p>Niezel en Oscar houden mijn toetsenbord warm.</p>
+      <button class="pair" (click)="switchCats()" [attr.aria-pressed]="cats().length > 0"
+        [attr.aria-label]="cats().length ? copy.close : 'Laat Niezel en Oscar springen'">
+        <span><img [src]="copy.cats[0]" alt="">Niezel</span>
+        <span><img [src]="copy.cats[1]" alt="">Oscar</span>
+      </button>
+    </section>
+  } @else {
   <section class="hero wrap">
     <div>
       <h1>{{copy.headline[0]}}<br /><span>{{copy.headline[1]}}</span></h1>
       <p class="prompt">
-        {{cats().length ? copy.error : copy.joke}}<i aria-hidden="true"></i>
+        {{copy.joke}}<i aria-hidden="true"></i>
       </p>
       <nav>
-        <button
-          class="key primary"
-          (click)="switchCats()"
-          [attr.aria-pressed]="cats().length>0"
-        >
+        <a class="key primary" href="/over">
           <svg viewBox="0 0 24 20" aria-hidden="true">
             <path
               d="M1 3h8l2 3h12v12H1z"
@@ -31,7 +41,7 @@
             />
             <path d="M2 9h20" stroke="currentColor" stroke-width="2" /></svg
           >{{copy.about}}
-        </button>
+        </a>
         <a class="key" href="#contact"
           ><svg viewBox="0 0 24 20" aria-hidden="true">
             <path
@@ -71,6 +81,7 @@
       }
     </div>
   </section>
+  }
 </main>
 <footer id="contact">
   <div class="wrap">
@@ -80,6 +91,7 @@
     </div>
     <div class="bar bottom">
       <span>© {{year}} {{copy.company}}</span><span>{{copy.footer}}</span>
+      <span>Onze ontwerpstudio <a class="studio" [href]="copy.appUrl">{{copy.appBrand}} ↗</a></span>
     </div>
   </div>
 </footer>
