@@ -16,3 +16,8 @@ coverage/
 # Logs and operating system files
 *.log
 .DS_Store
+
+# Private Disconnected working documents
+/DISCONNECTED-werkversie*.pdf
+/Disconnected.docx
+/Disconnected.pdf

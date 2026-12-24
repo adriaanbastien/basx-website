@@ -1,0 +1,73 @@
+<header>
+  <a class="brand" routerLink="/" aria-label="Disconnected — home">
+    <img src="prints/01.png" width="108" height="108" alt="QR-kunst Audience" />
+  </a>
+  <nav aria-label="Hoofdmenu">
+    <a
+      routerLink="/about"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      >About</a
+    >
+    <details
+      #menu
+      class="app-menu"
+      routerLinkActive="current"
+      (keydown.escape)="menu.open=false; trigger.focus()"
+    >
+      <summary #trigger>Apps</summary>
+      <div (click)="menu.open=false">
+        <a
+          routerLink="/apps"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{exact:true}"
+          ariaCurrentWhenActive="page"
+          >Alle apps</a
+        >
+        @for(app of apps; track app.slug){
+        <a
+          [routerLink]="['/apps',app.slug]"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          >{{app.name}}</a
+        >
+        }
+      </div>
+    </details>
+    <a
+      routerLink="/kunst"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      >Kunst</a
+    >
+  </nav>
+  <a [href]="mail('Hallo')">Contact ↗</a>
+</header>
+<router-outlet />
+<footer>
+  <a href="https://basx.be/">BASX CommV ↗</a
+  ><button (click)="privacy.showModal()">Privacy</button
+  ><button (click)="legal.showModal()">Juridisch</button>
+</footer>
+<dialog #privacy aria-labelledby="privacy-title">
+  <h2 id="privacy-title">Privacy</h2>
+  <p>
+    Deze site gebruikt geen cookies of trackers. De lettertypes en illustraties
+    staan op de site zelf.
+  </p>
+  <p>
+    Mail je een oprichter of stel je een vraag over een app? Je bericht komt aan
+    bij hallo&#64;basx.be.
+  </p>
+  <form method="dialog"><button>Sluiten</button></form>
+</dialog>
+<dialog #legal aria-labelledby="legal-title">
+  <h2 id="legal-title">Juridisch</h2>
+  <p>Disconnected Apps is een handelsnaam van BASX CommV, België.</p>
+  <p>
+    Btw-nummer BE 0726.374.602<br /><a [href]="mail('Juridische vraag')"
+      >hallo&#64;basx.be ↗</a
+    >
+  </p>
+  <form method="dialog"><button>Sluiten</button></form>
+</dialog>

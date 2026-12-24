@@ -1,0 +1,30 @@
+<main class="art">
+  <h1>QR-kunst.</h1>
+  <p>
+    Drie stickers. Drie verborgen zinnen. Scan er één of tik op de afbeelding om
+    de zin te lezen. Scannen kan ook offline.
+  </p>
+  <div class="collection">
+    @for(print of prints; track print.id) {
+    <figure>
+      <details>
+        <summary>
+          <img
+            [src]="'prints/'+print.id+'.png'"
+            [alt]="print.face"
+            width="1640"
+            height="1840"
+          />
+          <b>{{print.id}} / {{print.name}}</b>
+        </summary>
+        <blockquote lang="en">{{print.line}}</blockquote>
+      </details>
+      <a
+        [href]="'prints/'+print.id+'.png'"
+        [download]="'disconnected-'+print.id+'.png'"
+        >Download sticker ↓</a
+      >
+    </figure>
+    }
+  </div>
+</main>

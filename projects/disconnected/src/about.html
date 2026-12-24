@@ -1,0 +1,21 @@
+<main class="info">
+  <h1>About</h1>
+  <p>
+    Disconnected is de appstudio van Adriaan en Janosch binnen
+    <a href="https://basx.be/">BASX ↗</a>. We maken apps die offline werken,
+    zonder account, advertenties of tracking.
+  </p>
+  <p>
+    We combineren technologie en creativiteit om apps te maken die mensen ook
+    zonder internet dichter bij elkaar brengen.
+  </p>
+  <a routerLink="/apps">Bekijk onze apps →</a>
+  <aside aria-label="Oprichters">
+    <h2>Founders</h2>
+    @for(person of founders;track person.name){
+    <a [href]="person.profile || mail('Ter attentie van '+person.name)"
+      >{{person.name}} <small>{{person.role}}</small> ↗</a
+    >
+    }
+  </aside>
+</main>
