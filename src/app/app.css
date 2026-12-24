@@ -148,17 +148,6 @@ nav,
   width: 100%;
   image-rendering: pixelated;
 }
-.studio:focus-visible {
-  outline-color: currentColor;
-}
-
-.studio {
-  color: inherit;
-  font-weight: bold;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
 footer {
   background: var(--ink);
   color: var(--white);

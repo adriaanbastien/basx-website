@@ -19,8 +19,6 @@ export const content = {
   profile: "Over BASX",
   intro: "BASX ontwerpt en bouwt apps, API’s en AI-vriendelijke frameworks.",
   tagline: "Everything is connected.",
-  appBrand: "Disconnected",
-  appUrl: "https://disconnected-website.pages.dev/",
   bio: "Ik ben de ontwikkelaar achter BASX. Ik bouw apps, API’s en frameworks en help bedrijven met hun software.",
   expertise: "Expertise",
   areas: [
