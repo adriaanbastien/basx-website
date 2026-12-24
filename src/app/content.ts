@@ -5,7 +5,6 @@ export const content = {
   description:
     "BASX is een Belgisch softwarebedrijf gespecialiseerd in apps, API’s, AI-integratie en developer frameworks.",
   brand: "basx",
-  logo: "mark.svg",
   art: "images/computer.svg",
   cats: ["images/cat.svg", "images/cat-blaze.svg"],
   artAlt:
@@ -20,6 +19,9 @@ export const content = {
   profile: "Over BASX",
   intro: "BASX ontwerpt en bouwt apps, API’s en AI-vriendelijke frameworks.",
   tagline: "Everything is connected.",
+  appBrand: "Disconnected",
+  appUrl: "https://disconnected-website.pages.dev/",
+  bio: "Ik ben de ontwikkelaar achter BASX. Ik bouw apps, API’s en frameworks en help bedrijven met hun software.",
   expertise: "Expertise",
   areas: [
     {
@@ -42,7 +44,6 @@ export const content = {
   status: "Systeem online",
   headline: ["Software &", "IT-consultancy"],
   joke: "Werkt op mijn machine.",
-  error: "404: Wel katten gevonden.",
   close: "Sluiten",
   more: "Meer katten",
   pause: "Pauze",

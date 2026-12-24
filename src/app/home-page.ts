@@ -7,6 +7,7 @@ import {
   DestroyRef,
 } from "@angular/core";
 import { Meta, Title } from "@angular/platform-browser";
+import { ActivatedRoute } from "@angular/router";
 import { content } from "./content";
 
 @Component({
@@ -16,6 +17,7 @@ import { content } from "./content";
 })
 export class HomePage {
   private readonly document = inject(DOCUMENT);
+  readonly about = inject(ActivatedRoute).snapshot.data["about"] === true;
   readonly copy = content;
   readonly year = new Date().getFullYear();
   readonly cats = signal<{ x: number; y: number; vx: number; vy: number }[]>(
@@ -174,15 +176,16 @@ export class HomePage {
     inject(DestroyRef).onDestroy(() => {
       if (this.frame) this.stop();
     });
-    const title = this.copy.title;
+    const title = this.about ? "Over Adriaan | BASX" : this.copy.title;
+    const description = this.about ? this.copy.bio : this.copy.description;
     inject(Title).setTitle(title);
     this.document.documentElement.lang = this.copy.language;
     const meta = inject(Meta);
-    meta.updateTag({ name: "description", content: this.copy.description });
+    meta.updateTag({ name: "description", content: description });
     meta.updateTag({ property: "og:title", content: title });
     meta.updateTag({
       property: "og:description",
-      content: this.copy.description,
+      content: description,
     });
     meta.updateTag({ property: "og:locale", content: this.copy.locale });
   }

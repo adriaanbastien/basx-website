@@ -1,0 +1,22 @@
+@let selected = detail(); @for(app of selected ? [selected] : products; track
+app.slug){
+<section class="product" [attr.aria-label]="app.name">
+  <div class="wrap showcase">
+    <div>
+      <p class="mono status">{{app.status}}</p>
+      @if (selected) {
+      <h1>{{app.name}}</h1>
+      } @else {
+      <h2>{{app.name}}</h2>
+      }
+      <p class="tagline">{{app.tagline}}</p>
+      @if (!selected) {
+      <a class="link" [routerLink]="['/apps',app.slug]"
+        >Explore {{app.name}} →</a
+      >
+      }
+    </div>
+    <img [src]="app.artwork" width="256" [attr.height]="app.artworkHeight" [alt]="app.artworkAlt || ''" />
+  </div>
+</section>
+}

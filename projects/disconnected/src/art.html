@@ -1,0 +1,35 @@
+<div class="wrap">
+  <div class="split space">
+    <h1 class="display">QR art.</h1>
+    <p class="lead">
+      Step back or squint to read the letters. Select a code to reveal its
+      message, or scan it to search Google for the phrase.
+    </p>
+  </div>
+  <div class="collection">
+    @for(print of prints; track print.id) {
+    <figure>
+      <details>
+        <summary>
+          <img
+            [src]="print.src"
+            alt=""
+            width="1952"
+            height="2190"
+            loading="lazy"
+          />
+          <b class="mono">{{print.id}} / {{print.letter}}</b>
+        </summary>
+        <blockquote>{{print.line}}</blockquote>
+      </details>
+      <a
+        class="link"
+        [href]="print.src"
+        [attr.aria-label]="'Download PNG ' + print.id"
+        [download]="'disconnected-'+print.id+'.png'"
+        >Download PNG ↓</a
+      >
+    </figure>
+    }
+  </div>
+</div>

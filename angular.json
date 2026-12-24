@@ -50,7 +50,9 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.css"],
+            "styles": [
+              "src/styles.css"
+            ],
             "server": "src/main.server.ts",
             "outputMode": "static",
             "security": {
@@ -89,6 +91,70 @@
             },
             "development": {
               "buildTarget": "basx:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "disconnected": {
+      "projectType": "application",
+      "root": "projects/disconnected",
+      "sourceRoot": "projects/disconnected/src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/disconnected/src/main.ts",
+            "tsConfig": "projects/disconnected/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/disconnected/public"
+              }
+            ],
+            "styles": [
+              "projects/disconnected/src/styles.css"
+            ],
+            "server": "projects/disconnected/src/main.server.ts",
+            "outputMode": "static",
+            "security": {
+              "allowedHosts": []
+            },
+            "index": "projects/disconnected/src/index.html"
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "16kB",
+                  "maximumError": "20kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "disconnected:build:production"
+            },
+            "development": {
+              "buildTarget": "disconnected:build:development"
             }
           },
           "defaultConfiguration": "development"

@@ -1,0 +1,31 @@
+@if (detail) {
+<dc-apps [detail]="detail" />
+<div class="wrap">
+  <section class="split space">
+    <h2 class="subhead">{{detail.introduction}}</h2>
+    <div class="prose">
+      @for (paragraph of detail.story; track paragraph) {
+      <p>{{paragraph}}</p>
+      }
+    </div>
+  </section>
+  <section class="split space rule">
+    <h2 class="subhead">What we’re exploring</h2>
+    <ul class="concepts">
+      @for (item of detail.concepts; track item) {
+      <li>{{item}}</li>
+      }
+    </ul>
+  </section>
+  <div class="caption end">
+    <a routerLink="/apps" class="link">← All apps</a>
+    <a class="link" [href]="mail(detail.name)">Ask about {{detail.name}} ↗</a>
+  </div>
+</div>
+} @else {
+<section class="wrap statement">
+  <h1>Our apps<span class="brand-dot">.</span></h1>
+  <p>Simple tools that work offline.</p>
+</section>
+<dc-apps />
+}

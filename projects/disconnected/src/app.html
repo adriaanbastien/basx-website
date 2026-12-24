@@ -1,0 +1,76 @@
+<a
+  class="skip"
+  href="#content"
+  (click)="content.focus(); $event.preventDefault()"
+  >Skip to content</a
+>
+<header class="wrap">
+  <a class="brand" routerLink="/" aria-label="Disconnected home"
+    ><img src="blocks.svg" alt="" width="28" height="28" /><span
+      >Disconnected<span class="brand-dot">.</span></span
+    ></a
+  >
+  <nav aria-label="Main">
+    <a
+      routerLink="/about"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      >The studio</a
+    >
+    <a routerLink="/apps" routerLinkActive="active" ariaCurrentWhenActive="page"
+      >Our apps</a
+    >
+    <a
+      routerLink="/philosophy"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      >Philosophy</a
+    >
+  </nav>
+</header>
+<main id="content" #content tabindex="-1">
+  <router-outlet (activate)="routeActivated(content)" />
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-head">
+      <div>
+        <a class="word" routerLink="/"
+          >Disconnected<span class="brand-dot">.</span></a
+        >
+        <p>Belgian creative &amp; technology studio.</p>
+      </div>
+      <p>Offline by design.<br />Human by nature.</p>
+    </div>
+    <div class="legal mono">
+      <a href="https://basx.be/">© {{year}} BASX CommV</a>
+      <a [href]="contact">hallo&#64;basx.be</a>
+      <a routerLink="/kunst">QR art</a>
+      <button (click)="privacy.showModal()">Privacy</button>
+      <button (click)="legal.showModal()">Legal</button>
+    </div>
+  </div>
+</footer>
+<dialog #privacy aria-labelledby="privacy-title">
+  <h2 id="privacy-title">Privacy</h2>
+  <p>
+    This site uses no cookies, advertising or analytics. We host our own fonts
+    and images.
+  </p>
+  <p>
+    Scanning a QR code opens a Google search. Selecting a code here reveals the
+    message on this site.
+  </p>
+  <p>Emails to the studio reach us at hallo&#64;basx.be.</p>
+  <form method="dialog"><button class="link">Close</button></form>
+</dialog>
+<dialog #legal aria-labelledby="legal-title">
+  <h2 id="legal-title">Legal</h2>
+  <p>Disconnected Apps is a trading name of BASX CommV, Belgium.</p>
+  <p>
+    VAT BE 0726.374.602<br /><a class="link" [href]="contact"
+      >hallo&#64;basx.be</a
+    >
+  </p>
+  <form method="dialog"><button class="link">Close</button></form>
+</dialog>
